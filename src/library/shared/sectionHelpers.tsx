@@ -55,7 +55,7 @@ export const hasExplicitThemeColor = (
 ): color is ThemeColor =>
   Boolean(color?.selectedColor && color.selectedColor !== "default");
 
-/** Read the selected surface itself; saved contrast metadata can be stale or colored. */
+/** Honor explicit text colors and the surface's configured contrast color. */
 export const getReadableTextColor = (
   fontColor: ThemeColor | undefined,
   backgroundColor: ThemeColor | undefined,
@@ -64,9 +64,7 @@ export const getReadableTextColor = (
   getThemeColorCssValue(fontColor) ??
   getThemeColorCssValue(
     getDefaultForegroundColor(
-      hasExplicitThemeColor(backgroundColor)
-        ? backgroundColor.selectedColor
-        : "white",
+      hasExplicitThemeColor(backgroundColor) ? backgroundColor : "white",
       streamDocument,
     ),
   ) ??
