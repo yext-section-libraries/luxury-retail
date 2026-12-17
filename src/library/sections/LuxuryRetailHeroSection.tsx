@@ -285,8 +285,7 @@ const heroCss = `
   }
 
   .luxury-hero__image-shell > *,
-  .luxury-hero__image-shell [data-entity-field],
-  .luxury-hero__image-shell div,
+  .luxury-hero__image-shell > div > div:not([data-radix-popper-content-wrapper]),
   .luxury-hero__image-shell picture,
   .luxury-hero__image-shell img {
     display: block;
@@ -295,8 +294,7 @@ const heroCss = `
   }
 
   .luxury-hero__image-shell--has-ratio > *,
-  .luxury-hero__image-shell--has-ratio [data-entity-field],
-  .luxury-hero__image-shell--has-ratio div,
+  .luxury-hero__image-shell--has-ratio > div > div:not([data-radix-popper-content-wrapper]),
   .luxury-hero__image-shell--has-ratio picture,
   .luxury-hero__image-shell--has-ratio img {
     height: 100%;
